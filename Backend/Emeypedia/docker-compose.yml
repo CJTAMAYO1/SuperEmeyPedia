@@ -1,0 +1,34 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    container_name: emey-postgres
+    environment:
+      POSTGRES_DB: emeypedia
+      POSTGRES_USER: emeyuser
+      POSTGRES_PASSWORD: emeyce
+    ports:
+      - "5432:5432"
+    volumes:
+      - emey-postgres-data:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    container_name: emey-backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DEBUG: '1'
+      POSTGRES_DB: emeypedia
+      POSTGRES_USER: emeyuser
+      POSTGRES_PASSWORD: emeyce
+      POSTGRES_HOST: db
+
+volumes:
+  emey-postgres-data:

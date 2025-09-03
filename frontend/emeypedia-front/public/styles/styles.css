@@ -1,0 +1,252 @@
+/* carrusel */
+
+/* Carrusel principal */
+#carouselBanner {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  margin-top: 0;
+  padding-top: 0;
+  height: 500px;
+  overflow: hidden;
+}
+
+#carouselBanner .carousel-item {
+  height: 100%;
+}
+
+#carouselBanner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-caption {
+  margin-top: 0;
+  padding-top: 0;
+  background: rgba(0, 0, 0, 0.4); /* opcional: contraste de texto */
+  border-radius: 10px;
+}
+
+/* Hero banner opcional */
+.hero-banner {
+  position: relative;
+  background: url('/assets/banner1.png') no-repeat center center/cover;
+  min-height: 500px;
+  color: white;
+}
+
+.hero-banner .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(60, 60, 120, 0.5));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 300px;
+}
+
+/* Títulos de sección */
+.section-title {
+  color: #000000;
+  font-size: 1.8rem;
+  margin: 30px 20px 10px;
+}
+
+/* Scroll horizontal opcional para carruseles internos */
+.carousel-inner {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 0 30px;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel-inner::-webkit-scrollbar {
+  height: 10px;
+}
+
+.carousel-inner::-webkit-scrollbar-thumb {
+  background: #77709b;
+  border-radius: 5px;
+}
+
+
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;           /* siempre al tope */
+  z-index: 1000;    /* para que esté encima del contenido */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: white; /* recomendable poner fondo */
+}
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.navbar .form-control {
+  border-radius: 8px;
+}
+.navbar .btn-outline-light {
+  border-radius: 8px;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1f1c2c;
+  margin: 30px 20px 10px;
+}
+
+/* Carrusel (Media Section) */
+.carousel-inner {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px; /* espacio mínimo entre cartas */
+  padding: 0 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel-inner::-webkit-scrollbar {
+  height: 6px;
+}
+
+.carousel-inner::-webkit-scrollbar-thumb {
+  background: #77709b;
+  border-radius: 5px;
+}
+
+/* Media Card (Inicio) */
+.media-card {
+  flex: 0 0 auto;
+  width: 200px;
+  scroll-snap-align: start;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.media-card-img-wrapper {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.media-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ocupa todo el contenedor */
+  display: block;
+  transition: transform 0.3s;
+}
+
+.media-card:hover .media-card-img {
+  transform: scale(1.05); /* efecto hover tipo portada */
+}
+
+.media-card-title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.5); /* overlay semi-transparente */
+  color: #fff;
+  text-align: center;
+  font-size: 0.95rem;
+  padding: 6px 0;
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+  background: linear-gradient(90deg, #77709b, #1f1c2c);
+  color: white;
+  padding: 20px;
+}
+footer .fw-bold {
+  font-size: 1.2rem;
+}
+footer ul {
+  padding-left: 0;
+  list-style: none;
+}
+footer li {
+  margin-bottom: 8px;
+}
+footer a {
+  transition: color 0.2s;
+  color: white;
+  text-decoration: none;
+}
+footer a:hover {
+  color: #ffd700;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .media-card {
+    width: 160px;
+  }
+  .media-card-img-wrapper {
+    height: 240px;
+  }
+}
+
+@media (max-width: 576px) {
+  .media-card {
+    width: 90vw;
+  }
+  .media-card-img-wrapper {
+    height: 180px;
+  }
+  .section-title {
+    font-size: 1.3rem;
+  }
+}
+
+
+
+.custom-modal .modal-content {
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.custom-modal .modal-body p {
+  margin: 0;
+}
+
+.custom-modal .btn {
+  font-weight: 500;
+}
+
+
+.custom-logout-modal .modal-content {
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.custom-logout-modal .modal-body p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.custom-logout-modal .btn {
+  font-weight: 500;
+  padding: 10px 25px;
+}
+
+
+
+
